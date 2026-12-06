@@ -1,0 +1,4 @@
+# Only needed for the optional Claude answer generator (LLM_PROVIDER=anthropic).
+anthropic>=0.40
+# Only needed for real neural embeddings (SentenceTransformerEncoder). Large download; not used in CI.
+# sentence-transformers>=3.0

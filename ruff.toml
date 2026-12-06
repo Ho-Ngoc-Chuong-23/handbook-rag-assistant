@@ -1,0 +1,10 @@
+line-length = 120
+target-version = "py312"
+extend-exclude = ["data", "reports"]
+
+[lint]
+select = ["E", "F", "I"]
+
+[lint.isort]
+known-first-party = ["conftest", "api", "config", "evaluate", "experiments", "generation", "ingest", "metrics",
+                     "pipeline", "retrievers", "text_processing"]

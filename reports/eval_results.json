@@ -1,0 +1,227 @@
+{
+  "config": {
+    "max_chars": 500,
+    "overlap_sentences": 1,
+    "include_header": true,
+    "accents": "auto",
+    "use_bigrams": true,
+    "retriever": "bm25",
+    "top_k": 4,
+    "abstain_threshold": 0.527
+  },
+  "test": {
+    "questions": 26,
+    "answerable": 18,
+    "unanswerable": 8,
+    "mrr@5": 0.9629629629629629,
+    "answered_rate": 0.8888888888888888,
+    "answer_correct_rate": 0.8888888888888888,
+    "refused_rate": 0.625,
+    "balanced_accuracy": 0.7569444444444444,
+    "counts": {
+      "doc_hit@1": 17,
+      "doc_hit@3": 18,
+      "doc_hit@5": 18,
+      "fact_recall@1": 16,
+      "fact_recall@3": 18,
+      "fact_recall@5": 18,
+      "answered": 16,
+      "answer_correct": 16,
+      "refused": 5
+    },
+    "failures": [
+      {
+        "id": "g04",
+        "question": "Công ty có hỗ trợ tiền mạng khi làm remote không?",
+        "problem": "refused to answer",
+        "coverage": 0.34,
+        "top_chunk": "phuc_loi:1"
+      },
+      {
+        "id": "g10",
+        "question": "Máy tính bị hư do hao mòn tự nhiên thì tôi có phải đền không?",
+        "problem": "refused to answer",
+        "coverage": 0.5,
+        "top_chunk": "thiet_bi_it:3"
+      }
+    ],
+    "wrongly_answered": [
+      {
+        "id": "w01",
+        "question": "Công ty có cho nhân viên nghỉ phép không lương dài hạn không?",
+        "kind": "near_domain",
+        "coverage": 0.6
+      },
+      {
+        "id": "w03",
+        "question": "Công ty có mua bảo hiểm nhân thọ cho nhân viên không?",
+        "kind": "near_domain",
+        "coverage": 0.66
+      },
+      {
+        "id": "w07",
+        "question": "Chính sách làm việc bán thời gian như thế nào?",
+        "kind": "near_domain",
+        "coverage": 0.56
+      }
+    ],
+    "doc_hit@1": 0.9444444444444444,
+    "doc_hit@3": 1.0,
+    "doc_hit@5": 1.0,
+    "fact_recall@1": 0.8888888888888888,
+    "fact_recall@3": 1.0,
+    "fact_recall@5": 1.0
+  },
+  "dev": {
+    "questions": 116,
+    "answerable": 92,
+    "unanswerable": 24,
+    "mrr@5": 0.9945652173913043,
+    "answered_rate": 0.9239130434782609,
+    "answer_correct_rate": 0.8586956521739131,
+    "refused_rate": 0.7916666666666666,
+    "balanced_accuracy": 0.8577898550724637,
+    "counts": {
+      "doc_hit@1": 91,
+      "doc_hit@3": 92,
+      "doc_hit@5": 92,
+      "fact_recall@1": 85,
+      "fact_recall@3": 92,
+      "fact_recall@5": 92,
+      "answered": 85,
+      "answer_correct": 79,
+      "refused": 19
+    },
+    "failures": [
+      {
+        "id": "q14",
+        "question": "Khi làm remote tôi phải online trong khung giờ nào?",
+        "problem": "refused to answer",
+        "coverage": 0.37,
+        "top_chunk": "lam_viec_tu_xa:2"
+      },
+      {
+        "id": "q32",
+        "question": "Lương thử việc bằng bao nhiêu phần trăm lương chính thức?",
+        "problem": "refused to answer",
+        "coverage": 0.5,
+        "top_chunk": "nhan_vien_moi:2"
+      },
+      {
+        "id": "h01",
+        "question": "Sếp duyệt đơn xin nghỉ chậm thì sao?",
+        "problem": "refused to answer",
+        "coverage": 0.5,
+        "top_chunk": "nghi_phep:2"
+      },
+      {
+        "id": "h03",
+        "question": "Khi nào thì nhận được khoản thưởng Tết?",
+        "problem": "answer misses the fact",
+        "coverage": 0.7,
+        "top_chunk": "phuc_loi:3"
+      },
+      {
+        "id": "h04",
+        "question": "Máy tính xách tay hỏng vì tôi làm đổ cà phê thì có phải đền không?",
+        "problem": "refused to answer",
+        "coverage": 0.21,
+        "top_chunk": "thiet_bi_it:3"
+      },
+      {
+        "id": "h06",
+        "question": "Có được dùng ChatGPT để xử lý dữ liệu khách hàng không?",
+        "problem": "answer misses the fact",
+        "coverage": 0.61,
+        "top_chunk": "bao_mat_thong_tin:5"
+      },
+      {
+        "id": "h09",
+        "question": "Tôi nghỉ việc thì phải trả máy tính cho công ty khi nào?",
+        "problem": "answer misses the fact",
+        "coverage": 0.64,
+        "top_chunk": "thiet_bi_it:5"
+      },
+      {
+        "id": "h11",
+        "question": "Đi công tác tỉnh lẻ thì tiền phòng khách sạn được chi tối đa bao nhiêu?",
+        "problem": "answer misses the fact",
+        "coverage": 0.59,
+        "top_chunk": "cong_tac_phi:2"
+      },
+      {
+        "id": "h14",
+        "question": "Muốn mua bảo hiểm cho vợ con thì công ty chịu bao nhiêu?",
+        "problem": "answer misses the fact",
+        "coverage": 0.64,
+        "top_chunk": "phuc_loi:1"
+      },
+      {
+        "id": "h15",
+        "question": "Hôm nay ốm không đi làm được thì phải báo sếp trước mấy giờ?",
+        "problem": "refused to answer",
+        "coverage": 0.43,
+        "top_chunk": "nghi_phep:4"
+      },
+      {
+        "id": "f03",
+        "question": "Mẹ tôi mất thì tôi được nghỉ mấy hôm có lương?",
+        "problem": "refused to answer",
+        "coverage": 0.45,
+        "top_chunk": "nghi_phep:5"
+      },
+      {
+        "id": "f07",
+        "question": "Tiền ăn mỗi ngày đi công tác trong nước là bao nhiêu?",
+        "problem": "answer misses the fact",
+        "coverage": 0.83,
+        "top_chunk": "cong_tac_phi:2"
+      },
+      {
+        "id": "f20",
+        "question": "Nếu nghỉ việc sớm sau khi được công ty trả tiền học thì sao?",
+        "problem": "refused to answer",
+        "coverage": 0.46,
+        "top_chunk": "phuc_loi:3"
+      }
+    ],
+    "wrongly_answered": [
+      {
+        "id": "u03",
+        "question": "Mức lương của giám đốc điều hành là bao nhiêu?",
+        "kind": "near_domain",
+        "coverage": 0.63
+      },
+      {
+        "id": "u15",
+        "question": "Công ty có hỗ trợ chi phí gửi trẻ không?",
+        "kind": "near_domain",
+        "coverage": 0.56
+      },
+      {
+        "id": "u16",
+        "question": "Quy trình xin visa du học cho nhân viên như thế nào?",
+        "kind": "near_domain",
+        "coverage": 0.61
+      },
+      {
+        "id": "v01",
+        "question": "Công ty có chính sách nghỉ không lương không?",
+        "kind": "near_domain",
+        "coverage": 0.81
+      },
+      {
+        "id": "v06",
+        "question": "Quy trình xử lý khiếu nại của khách hàng như thế nào?",
+        "kind": "near_domain",
+        "coverage": 0.65
+      }
+    ],
+    "doc_hit@1": 0.9891304347826086,
+    "doc_hit@3": 1.0,
+    "doc_hit@5": 1.0,
+    "fact_recall@1": 0.9239130434782609,
+    "fact_recall@3": 1.0,
+    "fact_recall@5": 1.0
+  }
+}

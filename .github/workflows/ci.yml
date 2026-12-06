@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit and API tests
+        run: python -m pytest -q
+      - name: Quality gate on the evaluation questions
+        run: python src/evaluate.py
+      - name: Keep the evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-report
+          path: reports/
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: checks
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t handbook-rag .
+      - name: Start container and ask one question
+        run: |
+          docker run -d --name rag -p 8000:8000 handbook-rag
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf -X POST localhost:8000/ask -H 'Content-Type: application/json' \
+            -d '{"question": "Nhân viên chính thức được nghỉ phép năm bao nhiêu ngày?"}' | tee answer.json
+          grep -q '"abstained":false' answer.json
+          docker logs rag
